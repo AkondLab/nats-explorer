@@ -1,0 +1,72 @@
+
+<div class="flex flex-col h-full">
+  <!-- Top Bar -->
+  <header class="h-14 bg-slate-900 border-b border-slate-700 flex items-center px-4 justify-between shrink-0 z-10">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-green-500 rounded flex items-center justify-center text-slate-900 font-bold">
+        <i class="fa-solid fa-network-wired"></i>
+      </div>
+      <h1 class="font-bold text-lg tracking-tight">NATS <span class="text-slate-400 font-light">Explorer</span></h1>
+      
+      @if (natsService.isConnected()) {
+        <span class="px-2 py-0.5 rounded-full bg-green-900/30 border border-green-800 text-green-400 text-xs flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+          @if (natsService.isSimulating()) { Simulated } @else { Connected }
+        </span>
+      }
+    </div>
+
+    <!-- Global Stats -->
+    @if (natsService.isConnected()) {
+      <div class="flex items-center gap-6 text-sm">
+        <div class="flex flex-col items-end">
+          <span class="text-slate-500 text-xs uppercase">Total Msgs</span>
+          <span class="font-mono text-white">{{ treeStore.totalMsgs() | number }}</span>
+        </div>
+        <div class="flex flex-col items-end">
+          <span class="text-slate-500 text-xs uppercase">Throughput</span>
+          <span class="font-mono" [class.text-green-400]="treeStore.totalRate() > 0">{{ treeStore.totalRate() | number:'1.0-1' }} msg/s</span>
+        </div>
+        <button (click)="disconnect()" class="ml-4 bg-red-900/20 hover:bg-red-900/40 text-red-400 border border-red-800/50 px-3 py-1.5 rounded text-xs transition-colors">
+          Disconnect
+        </button>
+      </div>
+    }
+  </header>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex overflow-hidden relative">
+    
+    <!-- Config Overlay (When not connected) -->
+    @if (!natsService.isConnected()) {
+      <app-config-dialog></app-config-dialog>
+    }
+
+    <!-- Left Panel: Tree -->
+    <div class="w-1/2 flex flex-col min-w-[300px] border-r border-slate-700">
+       <!-- Tree Header/Filter could go here -->
+       <div class="bg-slate-800/50 p-2 text-xs text-slate-400 border-b border-slate-700 flex justify-between">
+          <span>Subject Hierarchy</span>
+          <span>Last Active</span>
+       </div>
+       
+       <div class="flex-1 overflow-y-auto overflow-x-hidden p-2">
+         @for (node of treeStore.rootNodes(); track node.id) {
+           <app-tree-node [node]="node"></app-tree-node>
+         } @empty {
+            @if (natsService.isConnected()) {
+              <div class="p-8 text-center text-slate-500">
+                <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i>
+                <p>Waiting for messages...</p>
+              </div>
+            }
+         }
+       </div>
+    </div>
+
+    <!-- Right Panel: Inspector -->
+    <div class="w-1/2 min-w-[300px]">
+      <app-message-inspector></app-message-inspector>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,5 @@
+{
+  "name": "NATS Explorer",
+  "description": "Real-time NATS subject hierarchy visualizer with traffic heatmaps and message inspection.",
+  "requestFramePermissions": []
+}
