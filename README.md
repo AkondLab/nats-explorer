@@ -1,20 +1,79 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
 
-# Run and deploy your AI Studio app
+# NATS Explorer
 
-This contains everything you need to run your app locally.
+A real-time subject hierarchy visualizer for NATS, built with Angular and TailwindCSS.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1N7WBNSzJFYFS-g_hAKd_KXYSqUsKTiN2
+## Features
+- **Dynamic Tree View**: Automatically builds a subject hierarchy based on incoming messages.
+- **Heatmap**: Visual indicators for message rates (Green/Yellow/Red/Purple).
+- **Inspector**: View payloads and stats for specific subjects.
+- **Zoneless Angular**: Uses the latest Angular signals and zoneless change detection for high performance.
 
-## Run Locally
+## Quick Start (Docker)
 
-**Prerequisites:**  Node.js
+The easiest way to run NATS Explorer is with Docker Compose. This starts both the web application and a NATS server configured with WebSockets.
 
+1. **Run Docker Compose**
+   ```bash
+   docker-compose up -d
+   ```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+2. **Open the App**
+   Navigate to [http://localhost:4200](http://localhost:4200).
+
+3. **Connect**
+   Click "Connect". The default URL `ws://localhost:9222` will connect to the local NATS server started by Docker.
+
+## Local Development (Manual)
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd nats-explorer
+   ```
+
+2. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Install NATS WebSocket Client**
+   This project requires the NATS WebSocket client to be installed locally:
+   ```bash
+   npm install nats.ws
+   ```
+
+### Running the App
+
+Run the development server:
+```bash
+npm run dev
+# OR
+ng serve
+```
+
+Navigate to `http://localhost:4200/`.
+
+### Connecting to NATS
+
+1. Ensure your NATS server has WebSockets enabled.
+   Example `nats-server.conf`:
+   ```conf
+   websocket {
+       port: 9222
+       no_tls: true
+   }
+   ```
+
+2. **Browser Security (IMPORTANT)**:
+   - If you run this app on `http://localhost:4200`, you can connect to `ws://localhost:9222` easily.
+   - If you run this app on **HTTPS** (e.g., in a production deployment), browsers will **BLOCK** connections to insecure `ws://` addresses ("Mixed Content"). You must either:
+     - Use `wss://` (Secure WebSockets).
+     - OR Configure your browser to allow insecure content for that specific site.
+
+## Troubleshooting
+
+- **Error: "Cannot find module 'nats.ws'"**: Run `npm install nats.ws`.
+- **"Connection Failed" immediately**: Check if you are mixing HTTPS and WS. Check the browser console for "Mixed Content" warnings.

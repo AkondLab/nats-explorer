@@ -1,19 +1,13 @@
 
-import { Injectable, signal, computed } from '@angular/core';
-
-// We define the shape of what we need from NATS to avoid strict type errors with the dynamic import
-interface NatsConnection {
-  subscribe(subject: string, opts?: any): any;
-  close(): Promise<void>;
-  closed(): Promise<void | Error>;
-}
+import { Injectable, signal } from '@angular/core';
+import { connect, StringCodec, NatsConnection, Msg } from 'nats.ws';
 
 @Injectable({
   providedIn: 'root'
 })
 export class NatsService {
   private nc: NatsConnection | null = null;
-  private codec: any;
+  private codec = StringCodec();
   
   // State
   isConnected = signal(false);
@@ -41,23 +35,16 @@ export class NatsService {
     }
 
     try {
-      // 2. Load Library
-      const libLoad = import('https://cdn.jsdelivr.net/npm/nats.ws@1.29.0/+esm');
-      const { connect, StringCodec } = await libLoad as any;
-      
-      this.codec = StringCodec();
-      
       console.log(`Attempting NATS connection to ${targetUrl}...`);
 
-      // 3. Standard Connection
-      // Removed the manual Promise.race timeout wrapper which was likely killing valid connection attempts.
-      // Increased maxReconnectAttempts to allow for temporary failures/handshakes.
+      // 2. Connect using local package
+      // Nats.ws connect returns a Promise<NatsConnection>
       this.nc = await connect({ 
         servers: [targetUrl],
-        maxReconnectAttempts: 10, // Default is 10, giving it plenty of tries
+        maxReconnectAttempts: 10,
         reconnectTimeWait: 1000,
-        waitOnFirstConnect: true, // We wait so we know if it succeeded for the UI
-        timeout: 20000 // Give it 20s before giving up completely (handling slow networks/negotiation)
+        waitOnFirstConnect: true,
+        timeout: 20000 
       });
       
       this.isConnected.set(true);
@@ -71,7 +58,6 @@ export class NatsService {
       
       let msg = err.message || 'Connection failed';
       
-      // If we are on HTTPS and trying WS, it's the most likely culprit, but we just warn now
       const isMixedContent = window.location.protocol === 'https:' && targetUrl.toLowerCase().startsWith('ws:');
       
       if (isMixedContent && !msg.includes('timeout')) {

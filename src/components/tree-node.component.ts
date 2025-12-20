@@ -1,12 +1,12 @@
 
 import { Component, Input, signal, computed, inject } from '@angular/core';
-import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
+import { CommonModule, DecimalPipe } from '@angular/common';
 import { TreeNode, TreeStore } from '../services/tree.store';
 
 @Component({
   selector: 'app-tree-node',
   standalone: true,
-  imports: [CommonModule, DatePipe, DecimalPipe],
+  imports: [CommonModule, DecimalPipe],
   template: `
     <div class="select-none">
       <!-- Node Row -->
