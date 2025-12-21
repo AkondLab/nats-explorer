@@ -45,7 +45,7 @@ This method runs the Web UI and a local NATS server (configured with WebSockets)
 Run the application directly on your machine using Node.js.
 
 **Prerequisites:** 
-- [Node.js](https://nodejs.org/) (v18 or higher)
+- [Node.js](https://nodejs.org/) **v18.19.1+** or **v20.11.1+** (Angular 19 requires these versions).
 - A running NATS server (if you want to see real data).
 
 1. **Clone the repository**
@@ -58,6 +58,7 @@ Run the application directly on your machine using Node.js.
    ```bash
    npm install
    ```
+   *Note: If you encounter dependency errors, ensure your Node.js version meets the prerequisites.*
 
 3. **Run Development Server**
    ```bash
