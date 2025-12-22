@@ -44,13 +44,15 @@ export class TreeStore {
   totalMsgs = signal(0);
   totalRate = signal(0);
   
-  // Time Reference (Stable for UI bindings to prevent ExpressionChanged errors)
+  // Time Reference (Stable for UI bindings)
+  // Updating faster (250ms) to allow for flashing effects and smoother 'time ago' updates
   now = signal(Date.now());
   
   // Processing Buffer
   private messageQueue: Array<{subject: string, data: any, size: number, time: number}> = [];
   private processInterval: any;
   private rateInterval: any;
+  private timeInterval: any;
 
   constructor() {
     // Process queue periodically to avoid UI blocking on high load
@@ -59,9 +61,13 @@ export class TreeStore {
     
     // Calculate rates every second
     this.rateInterval = setInterval(() => {
-        this.now.set(Date.now()); // Update time reference once per second
         this.calculateRates();
     }, 1000);
+
+    // Update 'now' more frequently for UI (flashing, relative time)
+    this.timeInterval = setInterval(() => {
+        this.now.set(Date.now());
+    }, 250);
   }
 
   reset() {

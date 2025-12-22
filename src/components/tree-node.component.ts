@@ -1,11 +1,12 @@
 
-import { Component, Input, signal, computed, inject } from '@angular/core';
+import { Component, Input, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { TreeNode, TreeStore } from '../services/tree.store';
 
 @Component({
   selector: 'app-tree-node',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, DecimalPipe],
   template: `
     <div class="select-none">
@@ -20,7 +21,7 @@ import { TreeNode, TreeStore } from '../services/tree.store';
         [style.padding-left.rem]="depth * 1.0"
       >
         <!-- Expander Icon -->
-        <div class="w-4 h-4 mr-1 flex items-center justify-center text-slate-400" 
+        <div class="w-4 h-4 mr-1 flex items-center justify-center text-slate-400 hover:text-white" 
              (click)="toggleExpand($event)">
           @if (!node.isLeaf) {
             <i class="fa-solid" [class.fa-caret-down]="node.isExpanded()" [class.fa-caret-right]="!node.isExpanded()"></i>
@@ -34,7 +35,7 @@ import { TreeNode, TreeStore } from '../services/tree.store';
 
         <!-- Heat Map / Rate -->
         @if (node.msgRate() > 0.1) {
-          <div class="text-xs font-mono mr-3 px-1.5 rounded" [ngClass]="rateColorClass()">
+          <div class="text-xs font-mono mr-3 px-1.5 rounded" [class]="rateColorClass()">
             {{ node.msgRate() | number:'1.0-1' }}/s
           </div>
         }
@@ -74,14 +75,18 @@ export class TreeNodeComponent {
   // Computeds
   isSelected = computed(() => this.treeStore.selectedNode()?.id === this.node.id);
   
+  // Flashing: Check if last message was within the last 300ms
   isFlashing = computed(() => {
-     return false; 
+     const last = this.node.lastMsgTime();
+     if (last === 0) return false;
+     const now = this.treeStore.now(); // Updates every 250ms
+     return (now - last) < 300; 
   });
 
   // Use a computed to ensure stability within change detection cycles
   displayTimeSince = computed(() => {
     const last = this.node.lastMsgTime();
-    const now = this.treeStore.now(); // Updates every 1s
+    const now = this.treeStore.now(); 
     
     if (last === 0) return '-';
     

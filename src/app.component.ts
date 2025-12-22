@@ -1,5 +1,5 @@
 
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { NatsService } from './services/nats.service';
 import { TreeStore } from './services/tree.store';
@@ -10,6 +10,7 @@ import { ConfigDialogComponent } from './components/config-dialog.component';
 @Component({
   selector: 'app-root',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, TreeNodeComponent, MessageInspectorComponent, ConfigDialogComponent, DecimalPipe],
   template: `
     <div class="h-screen w-screen flex flex-col bg-slate-900 text-white overflow-hidden font-sans">
@@ -55,7 +56,7 @@ import { ConfigDialogComponent } from './components/config-dialog.component';
              <span>Subject Hierarchy</span>
              <span class="bg-slate-800 text-slate-500 px-1.5 py-0.5 rounded text-[10px]">{{ treeStore.rootNodes().length }} roots</span>
            </div>
-           <div class="flex-1 overflow-y-auto overflow-x-hidden p-1">
+           <div class="flex-1 overflow-y-auto overflow-x-hidden p-1 custom-scrollbar">
              @if (treeStore.rootNodes().length === 0) {
                 <div class="flex flex-col items-center justify-center h-40 text-slate-600 gap-3 mt-10">
                    <i class="fa-solid fa-satellite-dish text-2xl opacity-20 animate-pulse"></i>

@@ -1,11 +1,12 @@
 
-import { Component, inject, computed } from '@angular/core';
+import { Component, inject, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
 import { TreeStore } from '../services/tree.store';
 
 @Component({
   selector: 'app-message-inspector',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, DatePipe, DecimalPipe],
   template: `
     <div class="h-full flex flex-col bg-slate-900 border-l border-slate-700">
@@ -106,8 +107,6 @@ export class MessageInspectorComponent {
   });
 
   refresh() {
-    // In a real app this might fetch the latest from a stream
-    // Here we just force change detection visually or re-read the signal
-    // The signal binding updates automatically, but the user might want to feel in control
+    // Force refresh if needed, largely automatic via signals
   }
 }
