@@ -20,6 +20,9 @@
     "useDefineForClassFields": false,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
+    "paths": {
+      "crypto": ["src/polyfills/shim-crypto.ts"]
+    },
     "lib": [
       "ES2022",
       "dom"
