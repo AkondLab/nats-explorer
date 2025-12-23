@@ -15,7 +15,7 @@ A real-time subject hierarchy visualizer for NATS, built with Angular 19+ and Ta
 You can run this application using **Docker (Method 1)** or **Locally (Method 2)**.
 
 ### Method 1: Docker (Recommended)
-This method runs the Web UI and a local NATS server (configured with WebSockets) in isolated containers.
+This method builds and runs the Web UI in a container.
 
 **Prerequisites:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) or Docker Engine.
 
@@ -27,16 +27,16 @@ This method runs the Web UI and a local NATS server (configured with WebSockets)
 
 2. **Start the App**
    ```bash
-   docker-compose up -d
+   docker compose up -d --build
    ```
 
 3. **Open the App**
    - Access the UI: [http://localhost:4200](http://localhost:4200)
-   - Click **Connect** (Default: `ws://localhost:9222`)
+   - Click **Connect** and enter your NATS server URL (e.g., `ws://host.docker.internal:9222` if running NATS locally outside Docker).
 
 4. **Stop the App**
    ```bash
-   docker-compose down
+   docker compose down
    ```
 
 ---
@@ -45,8 +45,7 @@ This method runs the Web UI and a local NATS server (configured with WebSockets)
 Run the application directly on your machine using Node.js.
 
 **Prerequisites:** 
-- [Node.js](https://nodejs.org/) **v18.19.1+** or **v20.11.1+** (Angular 19 requires these versions).
-- A running NATS server (if you want to see real data).
+- [Node.js](https://nodejs.org/) **v18.19.1+** or **v20.11.1+** (Angular 21 requires these versions).
 
 1. **Clone the repository**
    ```bash
@@ -58,7 +57,6 @@ Run the application directly on your machine using Node.js.
    ```bash
    npm install
    ```
-   *Note: If you encounter dependency errors, ensure your Node.js version meets the prerequisites.*
 
 3. **Run Development Server**
    ```bash
@@ -68,44 +66,6 @@ Run the application directly on your machine using Node.js.
 
 4. **Open the App**
    - Access the UI: [http://localhost:4200](http://localhost:4200)
-
----
-
-## How to Upgrade
-
-When changes are made to the code repository, follow these steps to update your running application.
-
-### Updating Method 1 (Docker)
-
-1. **Pull latest code**
-   ```bash
-   git pull
-   ```
-
-2. **Rebuild and Restart Containers**
-   This forces Docker to rebuild the Angular app with the new code.
-   ```bash
-   docker-compose up -d --build
-   ```
-
-### Updating Method 2 (Local CLI)
-
-1. **Pull latest code**
-   ```bash
-   git pull
-   ```
-
-2. **Update Dependencies**
-   (Optional, but recommended in case package.json changed)
-   ```bash
-   npm install
-   ```
-
-3. **Restart the Server**
-   If the server is running, stop it (Ctrl+C), then:
-   ```bash
-   npm start
-   ```
 
 ---
 
@@ -124,7 +84,7 @@ If you deploy this app to an HTTPS domain, browsers will block connections to in
 - **Fix 2**: For local/internal testing, click the "Lock/Not Secure" icon in your browser URL bar -> Site Settings -> **Allow Insecure Content**.
 
 ### Enable WebSockets on NATS Server
-If running your own NATS server binary (not the Docker one provided), ensure you enable WebSockets in your config:
+Ensure your NATS server has WebSockets enabled in its config:
 ```conf
 websocket {
     port: 9222
