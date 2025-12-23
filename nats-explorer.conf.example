@@ -1,0 +1,14 @@
+# Example configuration for the nats-explorer systemd service.
+#
+# 1. Copy this file to /etc/default/nats-explorer.conf
+#    sudo cp nats-explorer.conf.example /etc/default/nats-explorer.conf
+#
+# 2. Edit /etc/default/nats-explorer.conf with your specific settings.
+
+# The user to run the docker compose command as.
+# This user needs to have permissions to run docker.
+NE_USER=your-user
+
+# The absolute path to the nats-explorer project directory 
+# (where the docker-compose.yml file is located).
+NE_WORKING_DIRECTORY=/path/to/your/nats-explorer
