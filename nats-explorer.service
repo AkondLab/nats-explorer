@@ -24,7 +24,10 @@ StartLimitIntervalSec=60
 StartLimitBurst=3
 
 [Service]
-Type=simple
+# Use 'oneshot' because 'docker compose up -d' starts the container and exits.
+# 'RemainAfterExit=yes' tells systemd to consider the service active even after the start process has finished.
+Type=oneshot
+RemainAfterExit=yes
 # Loads environment variables from the specified file.
 # See nats-explorer.conf.example for details.
 EnvironmentFile=/etc/default/nats-explorer.conf
