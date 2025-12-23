@@ -4,12 +4,11 @@
 # It requires a configuration file at /etc/default/nats-explorer.conf
 #
 # SETUP INSTRUCTIONS:
-# 1. Create a symlink from this file to the systemd directory:
-#    sudo ln -s /path/to/your/nats-explorer/nats-explorer.service /etc/systemd/system/nats-explorer.service
+# 1. Copy exmaple file to the systemd directory:
+#    sudo cp /path/to/your/nats-explorer/nats-explorer.service /etc/systemd/system/nats-explorer.service
 #
-# 2. Create and edit the environment configuration file (see nats-explorer.conf.example):
-#    sudo cp /path/to/your/nats-explorer/nats-explorer.conf.example /etc/default/nats-explorer.conf
-#    sudo nano /etc/default/nats-explorer.conf
+# 2. Edit the file to set the correct working directory and any environment variables:
+#    sudo nano /etc/systemd/system/nats-explorer.service
 #
 # 3. Reload the systemd daemon, enable, and start the service:
 #    sudo systemctl daemon-reload
@@ -28,15 +27,9 @@ StartLimitBurst=3
 # 'RemainAfterExit=yes' tells systemd to consider the service active even after the start process has finished.
 Type=oneshot
 RemainAfterExit=yes
-# Loads environment variables from the specified file.
-# See nats-explorer.conf.example for details.
-EnvironmentFile=/etc/default/nats-explorer.conf
-
-# Run as the user specified in the environment file
-User=%E{NE_USER}
 
 # The working directory for docker compose, specified in the environment file
-WorkingDirectory=%E{NE_WORKING_DIRECTORY}
+WorkingDirectory=/path/to/your/nats-explorer
 
 # Use --build to ensure the image is always up-to-date with the code in the working directory
 ExecStart=/usr/bin/docker compose up -d --build
