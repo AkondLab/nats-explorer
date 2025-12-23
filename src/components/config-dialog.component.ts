@@ -129,6 +129,12 @@ import { TreeStore } from '../services/tree.store';
           </div>
         </div>
 
+        <div class="p-4 bg-slate-900/50 border-t border-slate-700 text-center">
+            <a href="https://akond.space" target="_blank" class="inline-block" title="Powered by Akond Astro">
+                <img src="assets/akondastro_logo_bright.svg" alt="Akond Astro Logo" class="h-6 mx-auto opacity-50 hover:opacity-100 transition-opacity">
+            </a>
+        </div>
+
       </div>
     </div>
   `
